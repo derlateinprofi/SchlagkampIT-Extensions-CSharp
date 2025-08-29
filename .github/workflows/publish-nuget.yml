@@ -21,10 +21,10 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore
-        run: dotnet restore SchlagkampIT.Extension/SchlagkampIT.Extension.sln
+        run: dotnet restore ./SchlagkampIT.Extensions.sln
 
       - name: Build
-        run: dotnet build SchlagkampIT.Extension/SchlagkampIT.Extension.sln --configuration Release --no-restore
+        run: dotnet build ./SchlagkampIT.Extensions.sln --configuration Release --no-restore
 
       - name: Test
         run: dotnet test SchlagkampIT.Extensions.Tests/SchlagkampIT.Extensions.Tests.csproj --configuration Release --no-build --verbosity normal
@@ -40,9 +40,9 @@ jobs:
         run: |
           mkdir -p artifacts
           if [ -n "${PACKAGE_VERSION}" ]; then
-            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts /p:PackageVersion=${PACKAGE_VERSION}
+            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts /p:PackageVersion=${PACKAGE_VERSION}
           else
-            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts
+            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts
           fi
 
       - name: Push to NuGet
