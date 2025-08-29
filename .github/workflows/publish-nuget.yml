@@ -1,0 +1,57 @@
+name: Publish NuGet package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-pack-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore SchlagkampIT.Extension/SchlagkampIT.Extension.sln
+
+      - name: Build
+        run: dotnet build SchlagkampIT.Extension/SchlagkampIT.Extension.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test SchlagkampIT.Extension.Tests/SchlagkampIT.Extension.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Set package version (from tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          TAG=${GITHUB_REF#refs/tags/}
+          TAG=${TAG#v}
+          echo "PACKAGE_VERSION=$TAG" >> $GITHUB_ENV
+
+      - name: Pack
+        run: |
+          mkdir -p artifacts
+          if [ -n "${PACKAGE_VERSION}" ]; then
+            dotnet pack SchlagkampIT.Extension/SchlagkampIT.Extension.csproj --configuration Release --output artifacts /p:PackageVersion=${PACKAGE_VERSION}
+          else
+            dotnet pack SchlagkampIT.Extension/SchlagkampIT.Extension.csproj --configuration Release --output artifacts
+          fi
+
+      - name: Push to NuGet
+        env:
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+        run: |
+          set -e
+          for n in artifacts/*.nupkg; do
+            if [ -f "$n" ]; then
+              dotnet nuget push "$n" -k "$NUGET_TOKEN" -s https://api.nuget.org/v3/index.json --skip-duplicate
+            fi
+          done
