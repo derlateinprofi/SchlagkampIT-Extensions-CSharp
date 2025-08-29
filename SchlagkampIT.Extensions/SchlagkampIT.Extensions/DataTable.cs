@@ -1,7 +1,7 @@
-﻿using System.Data;
+using System.Data;
 using Microsoft.Extensions.Logging;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class DataTableExtensions
 {

@@ -27,7 +27,7 @@ jobs:
         run: dotnet build SchlagkampIT.Extension/SchlagkampIT.Extension.sln --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test SchlagkampIT.Extension.Tests/SchlagkampIT.Extension.Tests.csproj --configuration Release --no-build --verbosity normal
+        run: dotnet test SchlagkampIT.Extensions.Tests/SchlagkampIT.Extensions.Tests.csproj --configuration Release --no-build --verbosity normal
 
       - name: Set package version (from tag)
         if: startsWith(github.ref, 'refs/tags/')
@@ -40,9 +40,9 @@ jobs:
         run: |
           mkdir -p artifacts
           if [ -n "${PACKAGE_VERSION}" ]; then
-            dotnet pack SchlagkampIT.Extension/SchlagkampIT.Extension/SchlagkampIT.Extension.csproj --configuration Release --output artifacts /p:PackageVersion=${PACKAGE_VERSION}
+            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts /p:PackageVersion=${PACKAGE_VERSION}
           else
-            dotnet pack SchlagkampIT.Extension/SchlagkampIT.Extension/SchlagkampIT.Extension.csproj --configuration Release --output artifacts
+            dotnet pack SchlagkampIT.Extensions/SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj --configuration Release --output artifacts
           fi
 
       - name: Push to NuGet

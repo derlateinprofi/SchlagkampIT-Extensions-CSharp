@@ -1,8 +1,8 @@
 using System.Data;
 using Xunit;
-using SchlagkampIT.Extension;
+using SchlagkampIT.Extensions;
 
-namespace SchlagkampIT.Extension.Tests.DataReaderTests
+namespace SchlagkampIT.Extensions.Tests.DataReaderTests
 {
     public class DataReaderExtensionsTests
     {

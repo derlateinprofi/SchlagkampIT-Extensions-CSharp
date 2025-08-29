@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Xunit;
-using SchlagkampIT.Extension;
+using SchlagkampIT.Extensions;
 
-namespace SchlagkampIT.Extension.Tests.Collections
+namespace SchlagkampIT.Extensions.Tests.Collections
 {
     public class CollectionsTests
     {

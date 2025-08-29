@@ -1,8 +1,8 @@
 using Xunit;
-using SchlagkampIT.Extension;
+using SchlagkampIT.Extensions;
 using System;
 
-namespace SchlagkampIT.Extension.Tests.DataTypes
+namespace SchlagkampIT.Extensions.Tests.DataTypes
 {
     public class DataTypesTests
     {

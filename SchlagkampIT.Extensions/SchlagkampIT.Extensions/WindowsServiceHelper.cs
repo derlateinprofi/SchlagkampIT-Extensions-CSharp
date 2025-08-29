@@ -1,10 +1,10 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.ServiceProcess;
 
 using Microsoft.Extensions.Logging;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class WindowsServiceHelper
 {
@@ -90,9 +90,9 @@ public static class WindowsServiceHelper
 
     static async Task WaitForStatusAsync(ServiceController service, ServiceControllerStatus desiredStatus, TimeSpan timeout)
     {
-        DateTime startTime = DateTime.Now;
+    DateTime startTime = DateTime.Now;
 
-        while (service.Status != desiredStatus)
+    while (service.Status != desiredStatus)
         {
             if (DateTime.Now - startTime > timeout)
             {

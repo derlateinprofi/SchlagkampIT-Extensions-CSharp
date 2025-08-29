@@ -1,6 +1,6 @@
-namespace SchlagkampIT.Extension;
-
 using Microsoft.Extensions.Logging;
+
+namespace SchlagkampIT.Extensions;
 
 public static class InstallUtilHelper
 {
@@ -17,8 +17,8 @@ public static class InstallUtilHelper
                 Log.CreateLogger(typeof(InstallUtilHelper)).LogInformation("InstallUtil.exe found at: {Path}", installUtilPath);
                 return installUtilPath;
             }
-        }
+    }
 
-        return null;
+    return null;
     }
 }

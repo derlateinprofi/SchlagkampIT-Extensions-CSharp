@@ -1,11 +1,13 @@
-﻿using Microsoft.Web.Administration;
+using System;
+using System.Linq;
+using System.Threading;
+using Microsoft.Web.Administration;
 using Microsoft.Extensions.Logging;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class IISHelper
 {
-
     public static void StopAppPool(string appPoolName)
     {
         using (ServerManager serverManager = new ServerManager())
@@ -23,7 +25,7 @@ public static class IISHelper
                 {
                     Thread.Sleep(100); // Wait for 100 milliseconds before checking again
                     elapsed += 100;
-                    var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
+                    using var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
                     appPool = serverManager2.ApplicationPools[appPoolName];
                 }
 
@@ -52,7 +54,7 @@ public static class IISHelper
                 {
                     Thread.Sleep(100); // Wait for 100 milliseconds before checking again
                     elapsed += 100;
-                    var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
+                    using var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
                     site = serverManager2.Sites[siteName];
                 }
 
@@ -74,14 +76,14 @@ public static class IISHelper
                 appPool.Start();
                 serverManager.CommitChanges();
 
-                // Wait until the application pool is stopped with a timeout
+                // Wait until the application pool is started with a timeout
                 int timeout = 30000; // Timeout in milliseconds (30 seconds)
                 int elapsed = 0;
                 while (appPool.State != ObjectState.Started && elapsed < timeout)
                 {
                     Thread.Sleep(100); // Wait for 100 milliseconds before checking again
                     elapsed += 100;
-                    var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
+                    using var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
                     appPool = serverManager2.ApplicationPools[appPoolName];
                 }
 
@@ -103,14 +105,14 @@ public static class IISHelper
                 site.Start();
                 serverManager.CommitChanges();
 
-                // Wait until the site is stopped with a timeout
+                // Wait until the site is started with a timeout
                 int timeout = 30000; // Timeout in milliseconds (30 seconds)
                 int elapsed = 0;
                 while (site.State != ObjectState.Started && elapsed < timeout)
                 {
                     Thread.Sleep(100); // Wait for 100 milliseconds before checking again
                     elapsed += 100;
-                    var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
+                    using var serverManager2 = new ServerManager(); // Refresh the ServerManager instance
                     site = serverManager2.Sites[siteName];
                 }
 

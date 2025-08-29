@@ -1,7 +1,7 @@
-﻿using System.Net;
+using System.Net;
 using System.Security;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class SecurityExtensions
 {
