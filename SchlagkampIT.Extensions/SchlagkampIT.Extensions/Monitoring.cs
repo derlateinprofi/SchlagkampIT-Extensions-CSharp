@@ -1,7 +1,7 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class Monitoring
 {

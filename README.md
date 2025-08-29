@@ -1,16 +1,16 @@
-# SchlagkampIT.Extension (SchlagkampIT-Extensions-CSharp)
+# SchlagkampIT.Extensions (SchlagkampIT-Extensions-CSharp)
 
 Lightweight collection of helpful .NET utilities and extension helpers maintained by SchlagkampIT. This solution provides reusable helpers for common OS, IIS, Windows Service, firewall, scheduler and I/O tasks that are handy when building tooling, installers or small system utilities.
 
 ## What this is
 
-- A single Visual Studio/.NET solution containing a class library `SchlagkampIT.Extension`.
-- Target framework: .NET 8.0 (see `SchlagkampIT.Extension/SchlagkampIT.Extension.csproj`).
+- A single Visual Studio/.NET solution containing a class library `SchlagkampIT.Extensions`.
+- Target framework: .NET 8.0 (see `SchlagkampIT.Extensions/SchlagkampIT.Extensions.csproj`).
 - Purpose: provide small, focused helpers (IIS, Windows Service, Firewall, Scheduler, Process, IO, shortcuts, security, and data utilities) that can be referenced from your projects.
 
 ## Contents / notable classes
 
-Files live in the `SchlagkampIT.Extension` folder. Notable helpers include (each implemented as a small static-helper or extension class):
+Files live in the `SchlagkampIT.Extensions` folder. Notable helpers include (each implemented as a small static-helper or extension class):
 
 - `IISHelper.cs` — helpers for working with IIS (requires `Microsoft.Web.Administration`).
 - `WindowsServiceHelper.cs` / `InstallUtilHelper.cs` — helpers to install/manage Windows Services.
@@ -20,7 +20,7 @@ Files live in the `SchlagkampIT.Extension` folder. Notable helpers include (each
 - `DataReaderExtensions.cs`, `DataTable.cs`, `DataTypes.cs` — small helpers for data handling.
 - `VersionHelper.cs`, `CompilationDate.cs` — assembly/version utilities.
 
-Explore the source files under `SchlagkampIT.Extension` for exact APIs and examples.
+Explore the source files under `SchlagkampIT.Extensions` for exact APIs and examples.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ Clone the repository and build the solution:
 
 ```powershell
 git clone https://github.com/derlateinprofi/SchlagkampIT-Extensions-CSharp.git
-cd SchlagkampIT-Extensions-CSharp\SchlagkampIT.Extension
+cd SchlagkampIT-Extensions-CSharp\SchlagkampIT.Extensions
 dotnet build -c Release
 ```
 
@@ -50,7 +50,7 @@ Project reference (from your application's folder):
 ```xml
 <!-- In your .csproj add: -->
 <ItemGroup>
-  <ProjectReference Include="..\SchlagkampIT.Extension\SchlagkampIT.Extension.csproj" />
+  <ProjectReference Include="..\SchlagkampIT.Extensions\SchlagkampIT.Extensions.csproj" />
 </ItemGroup>
 ```
 
@@ -68,9 +68,9 @@ Then add the produced nupkg to your local feed or publish to NuGet.org (if you c
 2. Import the namespace in your code:
 
     ```csharp
-    using SchlagkampIT.Extension;
+  using SchlagkampIT.Extensions;
 
-    // Then call the helper you need. See the source files for exact method names and signatures.
+  // Then call the helper you need. See the source files for exact method names and signatures.
     ```
 
 Because the library contains many small helpers, consult the source files for concrete examples and signatures.
@@ -85,7 +85,7 @@ Console app example:
 using Microsoft.Extensions.Logging;
 
 var factory = LoggerFactory.Create(builder => builder.AddSimpleConsole());
-SchlagkampIT.Extension.Log.ConfigureLoggerFactory(factory);
+SchlagkampIT.Extensions.Log.ConfigureLoggerFactory(factory);
 
 // now any library logging will be forwarded to the configured factory
 ```
@@ -97,7 +97,7 @@ using Microsoft.Extensions.Logging;
 
 var builder = WebApplication.CreateBuilder(args);
 // the DI logging factory is available via builder.Logging or builder.Services
-SchlagkampIT.Extension.Log.ConfigureLoggerFactory(builder.Services.BuildServiceProvider().GetService<ILoggerFactory>()!);
+SchlagkampIT.Extensions.Log.ConfigureLoggerFactory(builder.Services.BuildServiceProvider().GetService<ILoggerFactory>()!);
 
 var app = builder.Build();
 ```
@@ -110,7 +110,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 // provide a simple test logger, or keep the default no-op logger
 var factory = LoggerFactory.Create(b => b.AddFilter(level => level >= LogLevel.Debug).AddConsole());
-SchlagkampIT.Extension.Log.ConfigureLoggerFactory(factory);
+SchlagkampIT.Extensions.Log.ConfigureLoggerFactory(factory);
 ```
 
 If you prefer dependency injection per-class, you can still create typed loggers via `Log.CreateLogger<T>()`.

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 public static class Log
 {

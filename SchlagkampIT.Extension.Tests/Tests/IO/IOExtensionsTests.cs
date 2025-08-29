@@ -1,11 +1,11 @@
 using Xunit;
-using SchlagkampIT.Extension;
+using SchlagkampIT.Extensions;
 using System;
 using System.IO;
 using System.Linq;
 using System.Globalization;
 
-namespace SchlagkampIT.Extension.Tests.IO
+namespace SchlagkampIT.Extensions.Tests.IO
 {
     public class IOExtensionsTests : IDisposable
     {

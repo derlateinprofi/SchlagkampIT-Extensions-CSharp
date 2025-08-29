@@ -30,4 +30,5 @@ jobs:
         run: dotnet build "SchlagkampIT.Extension/SchlagkampIT.Extension.sln" --configuration Release --no-restore
 
       - name: Test
+        run: dotnet test "SchlagkampIT.Extensions.Tests/SchlagkampIT.Extensions.Tests.csproj" --configuration Release --no-build --verbosity minimal
         run: dotnet test "SchlagkampIT.Extension.Tests/SchlagkampIT.Extension.Tests.csproj" --configuration Release --no-build --verbosity minimal

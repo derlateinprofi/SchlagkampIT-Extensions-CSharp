@@ -1,7 +1,7 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 [SupportedOSPlatform("windows")]
 public static class ShortcutHelper

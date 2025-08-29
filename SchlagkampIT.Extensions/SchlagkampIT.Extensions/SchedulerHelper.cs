@@ -1,8 +1,8 @@
-﻿using WinScheduler = Microsoft.Win32.TaskScheduler;
+using WinScheduler = Microsoft.Win32.TaskScheduler;
 
 using Microsoft.Extensions.Logging;
 
-namespace SchlagkampIT.Extension;
+namespace SchlagkampIT.Extensions;
 
 internal static class SchedulerHelper
 {
