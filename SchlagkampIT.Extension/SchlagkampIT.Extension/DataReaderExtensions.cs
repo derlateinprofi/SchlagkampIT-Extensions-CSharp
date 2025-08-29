@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using Microsoft.Extensions.Logging;
 
 namespace SchlagkampIT.Extension;
 
@@ -28,8 +29,8 @@ public static class DataReaderExtensions
         }
         catch (Exception ex)
         {
-            // Logging is optional; write to console error to avoid external logger dependency in the library
-            try { Console.Error.WriteLine(ex); } catch { }
+            // Use the logging abstraction instead of Console to allow consumers/tests to configure logging
+            try { Log.CreateLogger(typeof(DataReaderExtensions)).LogError(ex, ex.Message); } catch { }
             // If conversion fails, return the default value of T
             return defaultValue;
         }
@@ -40,7 +41,7 @@ public static class DataReaderExtensions
         try { return GetValue<T>(me, me.GetOrdinal(name), defaultValue); }
         catch (Exception ex)
         {
-            try { Console.Error.WriteLine(ex); } catch { }
+            try { Log.CreateLogger(typeof(DataReaderExtensions)).LogError(ex, ex.Message); } catch { }
             return defaultValue;
         }
     }

@@ -75,6 +75,46 @@ Then add the produced nupkg to your local feed or publish to NuGet.org (if you c
 
 Because the library contains many small helpers, consult the source files for concrete examples and signatures.
 
+## Enabling logging
+
+The library uses a small logging wrapper `Log` (see `SchlagkampIT.Extension/Log.cs`). By default the library uses a no-op logger so nothing is written. To enable logging in your application or tests, configure a real `ILoggerFactory` and register it with `Log.ConfigureLoggerFactory(...)` early in your process.
+
+Console app example:
+
+```csharp
+using Microsoft.Extensions.Logging;
+
+var factory = LoggerFactory.Create(builder => builder.AddSimpleConsole());
+SchlagkampIT.Extension.Log.ConfigureLoggerFactory(factory);
+
+// now any library logging will be forwarded to the configured factory
+```
+
+ASP.NET Core example (Program.cs):
+
+```csharp
+using Microsoft.Extensions.Logging;
+
+var builder = WebApplication.CreateBuilder(args);
+// the DI logging factory is available via builder.Logging or builder.Services
+SchlagkampIT.Extension.Log.ConfigureLoggerFactory(builder.Services.BuildServiceProvider().GetService<ILoggerFactory>()!);
+
+var app = builder.Build();
+```
+
+Unit test example (xUnit):
+
+```csharp
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
+// provide a simple test logger, or keep the default no-op logger
+var factory = LoggerFactory.Create(b => b.AddFilter(level => level >= LogLevel.Debug).AddConsole());
+SchlagkampIT.Extension.Log.ConfigureLoggerFactory(factory);
+```
+
+If you prefer dependency injection per-class, you can still create typed loggers via `Log.CreateLogger<T>()`.
+
 ## Contributing
 
 Contributions, bug reports and pull requests are welcome. A suggested workflow:
