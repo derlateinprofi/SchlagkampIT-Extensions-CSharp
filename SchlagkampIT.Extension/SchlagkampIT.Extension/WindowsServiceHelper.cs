@@ -2,6 +2,8 @@
 using System.Diagnostics;
 using System.ServiceProcess;
 
+using Microsoft.Extensions.Logging;
+
 namespace SchlagkampIT.Extension;
 
 public static class WindowsServiceHelper
@@ -16,17 +18,17 @@ public static class WindowsServiceHelper
                 {
                     if (serviceController.Status != ServiceControllerStatus.StopPending) serviceController.Stop();
                     WaitForStatusAsync(serviceController, ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(60)).GetAwaiter().GetResult();
-                    //Serilog.Log.Information("Service {ServiceName} stopped successfully.", serviceName);
+                    Log.CreateLogger(typeof(WindowsServiceHelper)).LogInformation("Service {ServiceName} stopped successfully.", serviceName);
                 }
                 else
                 {
-                    //Serilog.Log.Information("Service {ServiceName} is already stopped.", serviceName);
+                    Log.CreateLogger(typeof(WindowsServiceHelper)).LogInformation("Service {ServiceName} is already stopped.", serviceName);
                 }
             }
         }
         catch (Exception ex)
         {
-            //Serilog.Log.Error(ex, ex.Message);
+            Log.CreateLogger(typeof(WindowsServiceHelper)).LogError(ex, "Error stopping service {ServiceName}", serviceName);
         }
     }
 
@@ -52,9 +54,9 @@ public static class WindowsServiceHelper
                         }
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // Some processes might not allow access to their MainModule
+                    Log.CreateLogger(typeof(WindowsServiceHelper)).LogDebug(ex, "Accessing process main module failed");
                 }
             });
 

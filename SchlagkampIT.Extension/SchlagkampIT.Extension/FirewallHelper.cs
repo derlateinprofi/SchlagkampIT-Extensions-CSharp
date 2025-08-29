@@ -1,4 +1,6 @@
-﻿namespace SchlagkampIT.Extension;
+﻿using Microsoft.Extensions.Logging;
+
+namespace SchlagkampIT.Extension;
 
 public static class FirewallHelper
 {
@@ -22,10 +24,10 @@ public static class FirewallHelper
         return string.Join(",", profiles);
     }
 
-    public static bool CreateInboundRule(string ruleName, string port, string description = null, FirewallProfile profile = FirewallProfile.All)
+    public static bool CreateInboundRule(string ruleName, string port, string? description = null, FirewallProfile profile = FirewallProfile.All)
     {
-        try
-        {
+    try
+    {
             var profileStr = ToNetshProfileString(profile);
             var args = $"advfirewall firewall add rule name=\"{ruleName}\" dir=in action=allow protocol=TCP localport={port} profile={profileStr}";
             if (!string.IsNullOrEmpty(description))
@@ -47,8 +49,9 @@ public static class FirewallHelper
             process.WaitForExit();
             return process.ExitCode == 0;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(FirewallHelper)).LogError(ex, "Error creating inbound firewall rule {RuleName} on port {Port}", ruleName, port);
             return false;
         }
     }

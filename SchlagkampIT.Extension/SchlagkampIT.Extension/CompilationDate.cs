@@ -1,4 +1,6 @@
-﻿namespace SchlagkampIT.Extension;
+﻿using Microsoft.Extensions.Logging;
+
+namespace SchlagkampIT.Extension;
 
 public static class CompilationDate
 {
@@ -7,7 +9,7 @@ public static class CompilationDate
         string? exePath = Environment.ProcessPath;
         if (string.IsNullOrEmpty(exePath))
         {
-            Console.WriteLine("Executable path not available.");
+            Log.CreateLogger(typeof(CompilationDate)).LogWarning("Executable path not available.");
             return DateTime.MinValue;
         }
 
@@ -16,12 +18,12 @@ public static class CompilationDate
         if (fileInfo.Exists)
         {
             DateTime compilationDate = GetCompilationDate(exePath);
-            Console.WriteLine($"The compilation date of the current executable is: {compilationDate}");
+            Log.CreateLogger(typeof(CompilationDate)).LogInformation("The compilation date of the current executable is: {CompilationDate}", compilationDate);
             return compilationDate;
         }
         else
         {
-            Console.WriteLine("Executable file not found.");
+            Log.CreateLogger(typeof(CompilationDate)).LogWarning("Executable file not found.");
             return DateTime.MinValue;
         }
     }

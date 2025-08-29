@@ -1,4 +1,5 @@
 ﻿using Microsoft.Web.Administration;
+using Microsoft.Extensions.Logging;
 
 namespace SchlagkampIT.Extension;
 
@@ -216,7 +217,7 @@ public static class IISHelper
         }
         catch (Exception ex)
         {
-            //Serilog.Log.Error(ex, ex.Message);
+            Log.CreateLogger(typeof(IISHelper)).LogError(ex, "Error checking if website is set up: {SiteName}", siteName);
             return false;
         }
     }

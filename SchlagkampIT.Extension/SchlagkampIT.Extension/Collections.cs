@@ -1,4 +1,6 @@
-﻿namespace SchlagkampIT.Extension;
+﻿using Microsoft.Extensions.Logging;
+
+namespace SchlagkampIT.Extension;
 
 public static class Collections
 {
@@ -12,7 +14,6 @@ public static class Collections
     public static T GetValue<T>(this IDictionary<string, object?> dict, string key, T defaultValue = default)
     {
         var success = dict.TryGetValue(key, out object? value);
-
         try
         {
             if (!success || (EqualityComparer<T>.Default.Equals(defaultValue, default(T)) && value is null))
@@ -23,8 +24,9 @@ public static class Collections
             // Attempt to convert the value to type T
             return (T)Convert.ChangeType(value!, typeof(T));
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(Collections)).LogError(ex, "Error converting dictionary value for key '{Key}' to type {Type}", key, typeof(T).FullName);
             // If conversion fails, return the default value of T
             return defaultValue;
         }
@@ -41,6 +43,7 @@ public static class Collections
         }
         catch (Exception ex)
         {
+            Log.CreateLogger(typeof(Collections)).LogError(ex, "Error adding value to collection");
             return false;
         }
     }
@@ -56,6 +59,7 @@ public static class Collections
         }
         catch (Exception ex)
         {
+            Log.CreateLogger(typeof(Collections)).LogError(ex, "Error removing value from collection");
             return false;
         }
     }

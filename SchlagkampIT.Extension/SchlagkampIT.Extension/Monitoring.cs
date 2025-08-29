@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace SchlagkampIT.Extension;
 
@@ -9,7 +10,7 @@ public static class Monitoring
         Stopwatch stopwatch = Stopwatch.StartNew();
         action();
         stopwatch.Stop();
-        Debug.WriteLine($"[Monitoring] Execution time {name}: {stopwatch.ElapsedMilliseconds} ms");
+        Log.CreateLogger(typeof(Monitoring)).LogDebug("[Monitoring] Execution time {Name}: {ElapsedMilliseconds} ms", name, stopwatch.ElapsedMilliseconds);
         return stopwatch.Elapsed;
     }
 }

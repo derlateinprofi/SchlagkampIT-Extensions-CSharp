@@ -1,5 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 
+using Microsoft.Extensions.Logging;
+
 namespace SchlagkampIT.Extension;
 
 public static class DataTypeExtensions
@@ -32,8 +34,9 @@ public static class DataTypeExtensions
             // Attempt to convert the value to type T
             return (T)Convert.ChangeType(value!, underlyingType)!;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(DataTypeExtensions)).LogError(ex, "Error parsing value to type {Type}", typeof(T).FullName);
             // If conversion fails, return the default value of T
             return defaultValue;
         }

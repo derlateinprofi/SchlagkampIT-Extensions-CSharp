@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace SchlagkampIT.Extension;
 
@@ -29,18 +30,17 @@ bool displayOutputInConsole = true)
             using (var reader = process.StandardError)
             {
                 errorOutput = await reader.ReadToEndAsync(); // Capture all errors as a single string
-
-                // Optionally write errors to console (visible in the spawned process's window)
-                Console.Error.WriteLine(errorOutput);
+                if (!string.IsNullOrEmpty(errorOutput))
+                {
+                    Log.CreateLogger(typeof(ProcessHelper)).LogError("Process error output: {ErrorOutput}", errorOutput);
+                }
             }
 
             await process.WaitForExitAsync();
 
             if (process.ExitCode != 0)
             {
-                // You can log the captured error output with Serilog here
-                //Serilog.Log.Error($"Process '{fileName}' exited with code {process.ExitCode}. Error output: {errorOutput}");
-
+                Log.CreateLogger(typeof(ProcessHelper)).LogError("Process '{FileName}' exited with code {ExitCode}. Error output: {ErrorOutput}", fileName, process.ExitCode, errorOutput);
                 throw new Exception($"Error occurred while executing process '{fileName}' with arguments '{arguments}'.");
             }
         }
@@ -81,11 +81,11 @@ bool displayOutputInConsole = true)
             {
                 process.Kill();
                 process.WaitForExit();
-                //Serilog.Log.Information("Killed process {Name} with ID {Id}", process.ProcessName, process.Id);
+                Log.CreateLogger(typeof(ProcessHelper)).LogInformation("Killed process {Name} with ID {Id}", process.ProcessName, process.Id);
             }
             catch (Exception ex)
             {
-                //Serilog.Log.Error(ex, ex.Message);
+                Log.CreateLogger(typeof(ProcessHelper)).LogError(ex, "Error killing process {Name} with ID {Id}", process.ProcessName, process.Id);
                 throw;
             }
         }
@@ -99,11 +99,11 @@ bool displayOutputInConsole = true)
         {
             process.Kill();
             process.WaitForExit();
-            //Serilog.Log.Information("Killed process {Name} with ID {Id}", process.ProcessName, process.Id);
+            Log.CreateLogger(typeof(ProcessHelper)).LogInformation("Killed process {Name} with ID {Id}", process.ProcessName, process.Id);
         }
         catch (Exception ex)
         {
-            //Serilog.Log.Error(ex, ex.Message);
+            Log.CreateLogger(typeof(ProcessHelper)).LogError(ex, "Error killing process by PID {Pid}", pid);
             throw;
         }
     }

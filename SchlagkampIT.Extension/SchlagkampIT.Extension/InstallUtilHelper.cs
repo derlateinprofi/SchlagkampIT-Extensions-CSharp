@@ -1,5 +1,7 @@
 namespace SchlagkampIT.Extension;
 
+using Microsoft.Extensions.Logging;
+
 public static class InstallUtilHelper
 {
     public static string? GetInstallUtilPath()
@@ -12,7 +14,7 @@ public static class InstallUtilHelper
             string installUtilPath = Path.Combine(version, "InstallUtil.exe");
             if (File.Exists(installUtilPath))
             {
-                Console.WriteLine($"InstallUtil.exe found at: {installUtilPath}");
+                Log.CreateLogger(typeof(InstallUtilHelper)).LogInformation("InstallUtil.exe found at: {Path}", installUtilPath);
                 return installUtilPath;
             }
         }

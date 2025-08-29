@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace SchlagkampIT.Extension;
 
@@ -10,7 +11,7 @@ public static class VersionHelper
 
         if (string.IsNullOrEmpty(exePath))
         {
-            //Log.Warning("Executable path not found");
+            Log.CreateLogger(typeof(VersionHelper)).LogWarning("Executable path not found");
             return DateTime.MinValue;
         }
 
@@ -19,12 +20,12 @@ public static class VersionHelper
         if (fileInfo.Exists)
         {
             DateTime compilationDate = GetCompilationDate(exePath);
-            //Log.Debug("The compilation date of the current executable is: {CompilationDate}", compilationDate);
+            Log.CreateLogger(typeof(VersionHelper)).LogDebug("The compilation date of the current executable is: {CompilationDate}", compilationDate);
             return compilationDate;
         }
         else
         {
-            //Log.Warning("Executable file not found");
+            Log.CreateLogger(typeof(VersionHelper)).LogWarning("Executable file not found");
             return DateTime.MinValue;
         }
     }
@@ -42,9 +43,9 @@ public static class VersionHelper
                 return new FileInfo(file).LastWriteTime;
             }
         }
-        catch
+        catch (Exception ex)
         {
-            //Log.Error(..) suppressed in library build
+            Log.CreateLogger(typeof(VersionHelper)).LogError(ex, "Error getting compilation date from file: {File}", file);
             return new FileInfo(file).LastWriteTime;
         }
     }
@@ -109,10 +110,9 @@ public static class VersionHelper
             {
                 compilationDate = epoch.AddSeconds(secondsSince1970);
             }
-            catch (ArgumentOutOfRangeException)
+            catch (ArgumentOutOfRangeException ex)
             {
-                //Log.Warning("Invalid PE timestamp (out of range): {Seconds} for file: {FilePath}",
-                //    secondsSince1970, filePath);
+                Log.CreateLogger(typeof(VersionHelper)).LogWarning(ex, "Invalid PE timestamp (out of range): {Seconds} for file: {FilePath}", secondsSince1970, filePath);
                 return new FileInfo(filePath).CreationTime;
             }
 
@@ -120,8 +120,7 @@ public static class VersionHelper
             if (compilationDate.Year < MinYear || compilationDate.Year > MaxYear)
             {
                 // Log the invalid timestamp
-                //Log.Warning("Invalid PE header timestamp (year out of range): {CompilationDate} for file: {FilePath}",
-                //    compilationDate, filePath);
+                Log.CreateLogger(typeof(VersionHelper)).LogWarning("Invalid PE header timestamp (year out of range): {CompilationDate} for file: {FilePath}", compilationDate, filePath);
 
                 // Fall back to the file creation date as requested
                 return new FileInfo(filePath).CreationTime;
@@ -129,9 +128,9 @@ public static class VersionHelper
 
             return compilationDate;
         }
-        catch
+        catch (Exception ex)
         {
-            //Log.Error suppressed
+            Log.CreateLogger(typeof(VersionHelper)).LogError(ex, "Error while parsing PE header for file: {FilePath}", filePath);
             return new FileInfo(filePath).CreationTime;
         }
     }
@@ -149,9 +148,9 @@ public static class VersionHelper
                 return $"{versionInfo} - {dateText}".Trim('-', ' ');
             }
         }
-        catch
+        catch (Exception ex)
         {
-            //Log.Error suppressed
+            Log.CreateLogger(typeof(VersionHelper)).LogError(ex, "Error getting version text for file: {File}", file);
         }
 
         return "N/A";

@@ -1,4 +1,6 @@
-﻿namespace SchlagkampIT.Extension;
+﻿using Microsoft.Extensions.Logging;
+
+namespace SchlagkampIT.Extension;
 
 public static class IOExtensions
 {
@@ -18,8 +20,9 @@ public static class IOExtensions
             }
             return true;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(IOExtensions)).LogError(ex, "Error ensuring directory: {Path}", path);
             return false;
         }
     }
@@ -35,8 +38,9 @@ public static class IOExtensions
             }
             return true;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(IOExtensions)).LogError(ex, "Error deleting file: {Path}", path);
             return false;
         }
     }
@@ -52,8 +56,9 @@ public static class IOExtensions
             }
             return true;
         }
-        catch
+        catch (Exception ex)
         {
+            Log.CreateLogger(typeof(IOExtensions)).LogError(ex, "Error deleting directory: {Path}", path);
             return false;
         }
     }
