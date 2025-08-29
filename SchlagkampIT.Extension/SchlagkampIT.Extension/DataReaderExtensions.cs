@@ -28,7 +28,8 @@ public static class DataReaderExtensions
         }
         catch (Exception ex)
         {
-            Log.Error(ex, ex.Message);
+            // Logging is optional; write to console error to avoid external logger dependency in the library
+            try { Console.Error.WriteLine(ex); } catch { }
             // If conversion fails, return the default value of T
             return defaultValue;
         }
@@ -39,7 +40,7 @@ public static class DataReaderExtensions
         try { return GetValue<T>(me, me.GetOrdinal(name), defaultValue); }
         catch (Exception ex)
         {
-            Log.Error(ex, ex.Message);
+            try { Console.Error.WriteLine(ex); } catch { }
             return defaultValue;
         }
     }
