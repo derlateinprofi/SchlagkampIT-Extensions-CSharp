@@ -24,10 +24,10 @@ jobs:
           dotnet-version: ${{ matrix.dotnet }}
 
       - name: Restore
-        run: dotnet restore "SchlagkampIT.Extension/SchlagkampIT.Extension.sln"
+        run: dotnet restore "SchlagkampIT.Extensions/SchlagkampIT.Extensions.sln"
 
       - name: Build
-        run: dotnet build "SchlagkampIT.Extension/SchlagkampIT.Extension.sln" --configuration Release --no-restore
+        run: dotnet build "SchlagkampIT.Extensions/SchlagkampIT.Extensions.sln" --configuration Release --no-restore
 
       - name: Test
         run: dotnet test "SchlagkampIT.Extensions.Tests/SchlagkampIT.Extensions.Tests.csproj" --configuration Release --no-build --verbosity minimal
