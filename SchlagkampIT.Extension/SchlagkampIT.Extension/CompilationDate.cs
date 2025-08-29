@@ -1,0 +1,42 @@
+﻿namespace SchlagkampIT.Extension;
+
+public static class CompilationDate
+{
+    public static DateTime GetCompileDate()
+    {
+        string exePath = Environment.ProcessPath;
+        FileInfo fileInfo = new FileInfo(exePath);
+
+        if (fileInfo.Exists)
+        {
+            DateTime compilationDate = GetCompilationDate(exePath);
+            Console.WriteLine($"The compilation date of the current executable is: {compilationDate}");
+            return compilationDate;
+        }
+        else
+        {
+            Console.WriteLine("Executable file not found.");
+            return new DateTime();
+        }
+    }
+
+    private static DateTime GetCompilationDate(string filePath)
+    {
+        const int PeHeaderOffset = 60;
+        const int LinkerTimestampOffset = 8;
+
+        // Correctly initialize the buffer with a size of 2048 bytes
+        byte[] buffer = new byte[2048];
+        using (FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+        {
+            stream.Read(buffer, 0, buffer.Length);
+        }
+
+        int offset = BitConverter.ToInt32(buffer, PeHeaderOffset);
+        int secondsSince1970 = BitConverter.ToInt32(buffer, offset + LinkerTimestampOffset);
+        DateTime epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        DateTime compilationDate = epoch.AddSeconds(secondsSince1970);
+
+        return compilationDate;
+    }
+}

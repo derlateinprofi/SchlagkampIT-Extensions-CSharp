@@ -1,0 +1,62 @@
+﻿namespace SchlagkampIT.Extension;
+
+public static class Collections
+{
+    /// <summary>
+    /// Get value of a specific column of a datarow
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="dr"></param>
+    /// <param name="columnindex"></param>
+    /// <returns></returns>
+    public static T GetValue<T>(this IDictionary<string, object> dict, string key, T defaultValue = default)
+    {
+        var success = dict.TryGetValue(key, out var value);
+
+        try
+        {
+            if (!success || EqualityComparer<T>.Default.Equals(defaultValue, default(T)) && value == null)
+            {
+                return defaultValue;
+            }
+
+            // Attempt to convert the value to type T
+            return (T)Convert.ChangeType(value, typeof(T));
+        }
+        catch
+        {
+            // If conversion fails, return the default value of T
+            return defaultValue;
+        }
+    }
+
+    public static bool TryAdd<T>(this ICollection<T> collection, T value)
+    {
+        if (collection.Contains(value)) return false;
+
+        try
+        {
+            collection.Add(value);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
+    }
+
+    public static bool TryRemove<T>(this ICollection<T> collection, T value)
+    {
+        if (!collection.Contains(value)) return false;
+
+        try
+        {
+            collection.Remove(value);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
+    }
+}
