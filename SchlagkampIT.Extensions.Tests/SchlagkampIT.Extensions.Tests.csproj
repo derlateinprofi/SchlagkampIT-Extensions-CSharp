@@ -12,6 +12,6 @@
     <PackageReference Include="coverlet.collector" Version="3.2.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\SchlagkampIT.Extensions\SchlagkampIT.Extensions\SchlagkampIT.Extensions.csproj" />
+    <ProjectReference Include="..\SchlagkampIT.Extensions\SchlagkampIT.Extensions.csproj" />
   </ItemGroup>
 </Project>

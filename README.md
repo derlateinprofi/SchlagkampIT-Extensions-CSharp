@@ -39,8 +39,8 @@ Clone the repository and build the solution:
 
 ```powershell
 git clone https://github.com/derlateinprofi/SchlagkampIT-Extensions-CSharp.git
-cd SchlagkampIT-Extensions-CSharp\SchlagkampIT.Extensions
-dotnet build -c Release
+cd SchlagkampIT-Extensions-CSharp
+dotnet build ./SchlagkampIT.Extensions.sln -c Release
 ```
 
 Add the project as a reference to your application, or pack it as a NuGet package:
@@ -64,20 +64,20 @@ Then add the produced nupkg to your local feed or publish to NuGet.org (if you c
 
 ## Usage
 
-1. Add a project or assembly reference to `SchlagkampIT.Extension`.
+1. Add a project or assembly reference to `SchlagkampIT.Extensions`.
 2. Import the namespace in your code:
 
-    ```csharp
-  using SchlagkampIT.Extensions;
+  ```csharp
+using SchlagkampIT.Extensions;
 
-  // Then call the helper you need. See the source files for exact method names and signatures.
-    ```
+// Then call the helper you need. See the source files for exact method names and signatures.
+  ```
 
 Because the library contains many small helpers, consult the source files for concrete examples and signatures.
 
 ## Enabling logging
 
-The library uses a small logging wrapper `Log` (see `SchlagkampIT.Extension/Log.cs`). By default the library uses a no-op logger so nothing is written. To enable logging in your application or tests, configure a real `ILoggerFactory` and register it with `Log.ConfigureLoggerFactory(...)` early in your process.
+The library uses a small logging wrapper `Log` (see `SchlagkampIT.Extensions/Log.cs`). By default the library uses a no-op logger so nothing is written. To enable logging in your application or tests, configure a real `ILoggerFactory` and register it with `Log.ConfigureLoggerFactory(...)` early in your process.
 
 Console app example:
 
