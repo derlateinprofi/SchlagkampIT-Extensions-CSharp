@@ -1,6 +1,6 @@
 # SchlagkampIT.Extensions (SchlagkampIT-Extensions-CSharp)
 
-[NuGet Package(https://www.nuget.org/packages/SchlagkampIT.Extensions/)]
+[NuGet Package](https://www.nuget.org/packages/SchlagkampIT.Extensions/)
 
 Lightweight collection of helpful .NET utilities and extension helpers maintained by SchlagkampIT. This solution provides reusable helpers for common OS, IIS, Windows Service, firewall, scheduler and I/O tasks that are handy when building tooling, installers or small system utilities.
 
