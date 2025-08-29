@@ -10,12 +10,13 @@ public static class DataTypeExtensions
     /// <param name="value"></param>
     /// <param name="maxLength"></param>
     /// <returns></returns>
-    public static string Truncate(this string value, int maxLength)
+    public static string Truncate(this string? value, int maxLength)
     {
+        if (string.IsNullOrEmpty(value)) return string.Empty;
         return value.Length <= maxLength ? value : value.Substring(0, maxLength);
     }
 
-    public static T TryParse<T>(this object value, T defaultValue = default)
+    public static T TryParse<T>(this object? value, T defaultValue = default)
     {
         // Directly return the value if it's already of the correct type
         if (value is T t)
@@ -25,10 +26,11 @@ public static class DataTypeExtensions
 
         try
         {
+            if (value == null) return defaultValue;
             Type underlyingType = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
 
             // Attempt to convert the value to type T
-            return (T)Convert.ChangeType(value, underlyingType);
+            return (T)Convert.ChangeType(value!, underlyingType)!;
         }
         catch
         {

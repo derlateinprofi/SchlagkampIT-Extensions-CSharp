@@ -4,7 +4,13 @@ public static class CompilationDate
 {
     public static DateTime GetCompileDate()
     {
-        string exePath = Environment.ProcessPath;
+        string? exePath = Environment.ProcessPath;
+        if (string.IsNullOrEmpty(exePath))
+        {
+            Console.WriteLine("Executable path not available.");
+            return DateTime.MinValue;
+        }
+
         FileInfo fileInfo = new FileInfo(exePath);
 
         if (fileInfo.Exists)
@@ -16,7 +22,7 @@ public static class CompilationDate
         else
         {
             Console.WriteLine("Executable file not found.");
-            return new DateTime();
+            return DateTime.MinValue;
         }
     }
 

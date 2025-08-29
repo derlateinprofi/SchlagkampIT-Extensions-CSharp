@@ -9,19 +9,19 @@ public static class Collections
     /// <param name="dr"></param>
     /// <param name="columnindex"></param>
     /// <returns></returns>
-    public static T GetValue<T>(this IDictionary<string, object> dict, string key, T defaultValue = default)
+    public static T GetValue<T>(this IDictionary<string, object?> dict, string key, T defaultValue = default)
     {
-        var success = dict.TryGetValue(key, out var value);
+        var success = dict.TryGetValue(key, out object? value);
 
         try
         {
-            if (!success || EqualityComparer<T>.Default.Equals(defaultValue, default(T)) && value == null)
+            if (!success || (EqualityComparer<T>.Default.Equals(defaultValue, default(T)) && value is null))
             {
                 return defaultValue;
             }
 
             // Attempt to convert the value to type T
-            return (T)Convert.ChangeType(value, typeof(T));
+            return (T)Convert.ChangeType(value!, typeof(T));
         }
         catch
         {

@@ -8,13 +8,13 @@ public static class VersionHelper
     {
         string? exePath = Environment.ProcessPath;
 
-        if (exePath == null)
+        if (string.IsNullOrEmpty(exePath))
         {
             //Log.Warning("Executable path not found");
             return DateTime.MinValue;
         }
 
-        FileInfo fileInfo = new FileInfo(exePath);
+        FileInfo fileInfo = new FileInfo(exePath!);
 
         if (fileInfo.Exists)
         {
@@ -42,9 +42,9 @@ public static class VersionHelper
                 return new FileInfo(file).LastWriteTime;
             }
         }
-        catch (Exception ex)
+        catch
         {
-            //Log.Error(ex, "Error getting compilation date for file: {File}", file);
+            //Log.Error(..) suppressed in library build
             return new FileInfo(file).LastWriteTime;
         }
     }
@@ -129,9 +129,9 @@ public static class VersionHelper
 
             return compilationDate;
         }
-        catch (Exception ex)
+        catch
         {
-            //Log.Error(ex, "Error reading PE header from file: {FilePath}", filePath);
+            //Log.Error suppressed
             return new FileInfo(filePath).CreationTime;
         }
     }
@@ -149,9 +149,9 @@ public static class VersionHelper
                 return $"{versionInfo} - {dateText}".Trim('-', ' ');
             }
         }
-        catch (Exception ex)
+        catch
         {
-            //Log.Error(ex, "Error retrieving version information for file: {File}", file);
+            //Log.Error suppressed
         }
 
         return "N/A";

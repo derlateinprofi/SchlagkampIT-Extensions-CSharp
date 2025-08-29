@@ -2,10 +2,11 @@
 
 public static class IOExtensions
 {
-    public static bool EnsureDirectory(this string path, bool clearDirectory = false)
+    public static bool EnsureDirectory(this string? path, bool clearDirectory = false)
     {
         try
         {
+            if (string.IsNullOrEmpty(path)) return false;
             if (clearDirectory)
             {
                 EnsureDeletedDirectory(path);
@@ -17,39 +18,41 @@ public static class IOExtensions
             }
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
     }
 
-    public static bool EnsureDeletedFile(this string path)
+    public static bool EnsureDeletedFile(this string? path)
     {
         try
         {
+            if (string.IsNullOrEmpty(path)) return true;
             if (File.Exists(path))
             {
                 File.Delete(path);
             }
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }
     }
 
-    public static bool EnsureDeletedDirectory(this string path)
+    public static bool EnsureDeletedDirectory(this string? path)
     {
         try
         {
+            if (string.IsNullOrEmpty(path)) return true;
             if (Directory.Exists(path))
             {
                 Directory.Delete(path, true);
             }
             return true;
         }
-        catch (Exception ex)
+        catch
         {
             return false;
         }

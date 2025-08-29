@@ -42,7 +42,7 @@ public static class DataTableExtensions
     public static T GetValue<T>(this DataRow dr, int columnindex, T defaultValue = default)
     {
 
-        var value = dr.Table.Columns.Count > columnindex ? dr[columnindex] : null;
+    var value = dr.Table.Columns.Count > columnindex ? dr[columnindex] : null;
 
         // Directly return the value if it's already of the correct type
         if (value is T t)
@@ -55,7 +55,7 @@ public static class DataTableExtensions
             Type underlyingType = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
 
             // Attempt to convert the value to type T
-            return (T)Convert.ChangeType(value, underlyingType);
+            return (T)Convert.ChangeType(value!, underlyingType);
         }
         catch
         {
@@ -73,7 +73,7 @@ public static class DataTableExtensions
     /// <returns></returns>
     public static T GetValue<T>(this DataRow dr, string columnName, T defaultValue = default)
     {
-        return dr.Table.Columns.Contains(columnName) ? dr.GetValue<T>(dr.Table.Columns.IndexOf(columnName), defaultValue) : default;
+    return dr?.Table != null && dr.Table.Columns.Contains(columnName) ? dr.GetValue<T>(dr.Table.Columns.IndexOf(columnName), defaultValue) : defaultValue;
     }
 
     /// <summary>
@@ -85,8 +85,8 @@ public static class DataTableExtensions
     /// <returns></returns>
     public static T GetValue<T>(this DataRowView dr, int columnindex, T defaultValue = default)
     {
-
-        var value = dr.DataView.Table.Columns.Count > columnindex ? dr[columnindex] : null;
+    if (dr?.DataView == null || dr.DataView.Table == null) return defaultValue;
+    var value = dr.DataView.Table.Columns.Count > columnindex ? dr[columnindex] : null;
 
         // Directly return the value if it's already of the correct type
         if (value is T t)
@@ -99,7 +99,7 @@ public static class DataTableExtensions
             Type underlyingType = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
 
             // Attempt to convert the value to type T
-            return (T)Convert.ChangeType(value, underlyingType);
+            return (T)Convert.ChangeType(value!, underlyingType);
         }
         catch
         {
@@ -117,7 +117,8 @@ public static class DataTableExtensions
     /// <returns></returns>
     public static T GetValue<T>(this DataRowView dr, string columnName, T defaultValue = default)
     {
-        return dr.DataView.Table.Columns.Contains(columnName) ? dr.GetValue<T>(dr.DataView.Table.Columns.IndexOf(columnName), defaultValue) : default;
+    if (dr?.DataView == null || dr.DataView.Table == null) return defaultValue;
+    return dr.DataView.Table.Columns.Contains(columnName) ? dr.GetValue<T>(dr.DataView.Table.Columns.IndexOf(columnName), defaultValue) : defaultValue;
     }
 
 
@@ -131,7 +132,8 @@ public static class DataTableExtensions
     /// <returns></returns>
     public static T GetValue<T>(this DataTable dt, int rowNumber, int columnindex)
     {
-        return dt.Rows.Count > rowNumber ? dt.Rows[rowNumber].GetValue<T>(columnindex) : default;
+        if (dt == null) return default!;
+        return dt.Rows.Count > rowNumber ? dt.Rows[rowNumber].GetValue<T>(columnindex) : default!;
     }
 
     /// <summary>
@@ -144,7 +146,8 @@ public static class DataTableExtensions
     /// <returns></returns>
     public static T GetValue<T>(this DataTable dt, int rowNumber, string columnName)
     {
-        return dt.Rows.Count > rowNumber ? dt.Rows[rowNumber].GetValue<T>(dt.Columns.IndexOf(columnName)) : default;
+        if (dt == null) return default!;
+        return dt.Rows.Count > rowNumber ? dt.Rows[rowNumber].GetValue<T>(dt.Columns.IndexOf(columnName)) : default!;
     }
 
     /// <summary>

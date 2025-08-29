@@ -1,7 +1,9 @@
 ﻿using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace SchlagkampIT.Extension;
 
+[SupportedOSPlatform("windows")]
 public static class ShortcutHelper
 {
     /// <summary>
@@ -14,11 +16,12 @@ public static class ShortcutHelper
     /// <param name="arguments">Command-line arguments for the shortcut target (optional).</param>
     public static void CreateShortcut(string shortcutFullPath, string targetPath, string? workingDirectory = null, string? iconLocation = null, string? arguments = null)
     {
-        IOExtensions.EnsureDirectory(Path.GetDirectoryName(shortcutFullPath));
+    var dir = Path.GetDirectoryName(shortcutFullPath);
+    if (!string.IsNullOrEmpty(dir)) IOExtensions.EnsureDirectory(dir);
 
-        Type shellType = Type.GetTypeFromProgID("WScript.Shell");
-        object shell = Activator.CreateInstance(shellType);
-        object shortcut = shellType.InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, shell, new object[] { $"{shortcutFullPath}.lnk" });
+    Type shellType = Type.GetTypeFromProgID("WScript.Shell")!;
+    object shell = Activator.CreateInstance(shellType)!;
+    object shortcut = shellType.InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, shell, new object[] { $"{shortcutFullPath}.lnk" })!;
 
         var shortcutType = shortcut.GetType();
         shortcutType.InvokeMember("TargetPath", System.Reflection.BindingFlags.SetProperty, null, shortcut, new object[] { targetPath });
@@ -34,7 +37,7 @@ public static class ShortcutHelper
         Marshal.FinalReleaseComObject(shell);
     }
 
-    public static void CreateWebShortcut(string shortcutFullPath, string targetPath, string iconLocation = null)
+    public static void CreateWebShortcut(string shortcutFullPath, string targetPath, string? iconLocation = null)
     {
         using var writer = new StreamWriter($"{shortcutFullPath}.url");
         writer.WriteLine("[InternetShortcut]");

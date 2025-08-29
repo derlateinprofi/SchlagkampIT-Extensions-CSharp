@@ -8,7 +8,7 @@ public static class DataReaderExtensions
     {
         try
         {
-            object value = me.GetValue(ordinal);
+            object? value = me.GetValue(ordinal);
 
             if (EqualityComparer<T>.Default.Equals(defaultValue, default) && (value == null || value == DBNull.Value))
             {
@@ -24,7 +24,7 @@ public static class DataReaderExtensions
             Type underlyingType = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
 
             // Attempt to convert the value to type T
-            return (T)Convert.ChangeType(value, underlyingType);
+            return (T)Convert.ChangeType(value!, underlyingType);
         }
         catch (Exception ex)
         {
