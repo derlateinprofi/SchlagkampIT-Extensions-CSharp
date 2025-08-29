@@ -1,2 +1,99 @@
-# SchlagkampIT-Extensions-CSharp
+# SchlagkampIT.Extension (SchlagkampIT-Extensions-CSharp)
 
+Lightweight collection of helpful .NET utilities and extension helpers maintained by SchlagkampIT. This solution provides reusable helpers for common OS, IIS, Windows Service, firewall, scheduler and I/O tasks that are handy when building tooling, installers or small system utilities.
+
+## What this is
+
+- A single Visual Studio/.NET solution containing a class library `SchlagkampIT.Extension`.
+- Target framework: .NET 8.0 (see `SchlagkampIT.Extension/SchlagkampIT.Extension.csproj`).
+- Purpose: provide small, focused helpers (IIS, Windows Service, Firewall, Scheduler, Process, IO, shortcuts, security, and data utilities) that can be referenced from your projects.
+
+## Contents / notable classes
+
+Files live in the `SchlagkampIT.Extension` folder. Notable helpers include (each implemented as a small static-helper or extension class):
+
+- `IISHelper.cs` — helpers for working with IIS (requires `Microsoft.Web.Administration`).
+- `WindowsServiceHelper.cs` / `InstallUtilHelper.cs` — helpers to install/manage Windows Services.
+- `FirewallHelper.cs` — helpers for firewall rules and management.
+- `SchedulerHelper.cs` — helpers for Task Scheduler integration (uses the `TaskScheduler` package).
+- `ProcessHelper.cs`, `IO.cs`, `ShortcutHelper.cs` — common OS/IO utilities.
+- `DataReaderExtensions.cs`, `DataTable.cs`, `DataTypes.cs` — small helpers for data handling.
+- `VersionHelper.cs`, `CompilationDate.cs` — assembly/version utilities.
+
+Explore the source files under `SchlagkampIT.Extension` for exact APIs and examples.
+
+## Requirements
+
+- .NET SDK 8.0 or later (the project targets `net8.0`).
+- Windows when using OS-specific helpers (IIS, Windows Service, Firewall, Task Scheduler).
+
+Third-party package references (declared in the project):
+
+- `Microsoft.Web.Administration` (IIS automation)
+- `System.ServiceProcess.ServiceController` (service controller support)
+- `TaskScheduler` (Task Scheduler helpers)
+
+## Quick start
+
+Clone the repository and build the solution:
+
+```powershell
+git clone https://github.com/derlateinprofi/SchlagkampIT-Extensions-CSharp.git
+cd SchlagkampIT-Extensions-CSharp\SchlagkampIT.Extension
+dotnet build -c Release
+```
+
+Add the project as a reference to your application, or pack it as a NuGet package:
+
+Project reference (from your application's folder):
+
+```xml
+<!-- In your .csproj add: -->
+<ItemGroup>
+  <ProjectReference Include="..\SchlagkampIT.Extension\SchlagkampIT.Extension.csproj" />
+</ItemGroup>
+```
+
+Pack as a NuGet (optional):
+
+```powershell
+dotnet pack -c Release -o ./nupkg
+```
+
+Then add the produced nupkg to your local feed or publish to NuGet.org (if you choose to publish, update package metadata first).
+
+## Usage
+
+1. Add a project or assembly reference to `SchlagkampIT.Extension`.
+2. Import the namespace in your code:
+
+    ```csharp
+    using SchlagkampIT.Extension;
+
+    // Then call the helper you need. See the source files for exact method names and signatures.
+    ```
+
+Because the library contains many small helpers, consult the source files for concrete examples and signatures.
+
+## Contributing
+
+Contributions, bug reports and pull requests are welcome. A suggested workflow:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Add tests or small examples for new helpers when applicable.
+4. Open a pull request with a clear description of the change.
+
+Please follow the existing coding style and keep changes focused and well-documented.
+
+## License
+
+This project includes a `LICENSE` file at the repository root. The repository is distributed under the terms contained there.
+
+## Notes / Next steps
+
+- Consider adding XML documentation comments to public helpers and generating API docs.
+- Add small usage examples or unit tests for the most-used helpers to make onboarding easier.
+- Optionally publish the library to NuGet with proper package metadata if you want wide consumption.
+
+---
